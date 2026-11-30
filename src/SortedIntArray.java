@@ -1,5 +1,8 @@
+import java.util.Comparator;
+
 public class SortedIntArray {
     private IntArray array;
+    private Comparator<Integer> comparator;
 
     public int get(int index){
         return array.get(index);
@@ -10,8 +13,12 @@ public class SortedIntArray {
         sort();
     }
 
-    public SortedIntArray(IntArray array){
+    public SortedIntArray(
+            IntArray array,
+            Comparator<Integer> comparator
+    ){
         this.array = new IntArray(array);
+        this.comparator = comparator;
         sort();
     }
 
@@ -29,11 +36,11 @@ public class SortedIntArray {
         int i = low;
 
         while (i <= gt) {
-            if (array.get(i) < pivot) {
+            if (comparator.compare(array.get(i), pivot) < 0) {
                 swap(i, lt);
                 i++;
                 lt++;
-            } else if (array.get(i) > pivot) {
+            } else if (comparator.compare(array.get(i),pivot) > 0) {
                 swap(i, gt);
                 gt--;
             } else {
