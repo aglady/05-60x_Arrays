@@ -7,12 +7,19 @@ public class Matrix {
     private static Random r = new Random(0);
 
     public Matrix(int rows, int cols){
+        if (rows <= 0 || cols <= 0){
+            throw new IllegalArgumentException("Неверный размер "
+            + rows + "x" + cols);
+        }
         this.rows = rows;
         this.cols = cols;
         data = new int[rows][cols];
     }
 
     public Matrix(int[][] data){
+        if (data == null){
+            throw new IllegalArgumentException("Ссылка не должна быть нулевой");
+        }
         rows = data.length;
         cols = data[0].length;
         this.data = new int[rows][cols];
@@ -29,10 +36,18 @@ public class Matrix {
     }
 
     public int get(int row, int col){
+        if (row < 0 || row >= rows || col < 0 || col >= cols){
+            throw new IllegalArgumentException("Некорретные индексы "
+            + row + ", " + col);
+        }
         return data[row][col];
     }
 
     public void set(int row, int col, int value){
+        if (row < 0 || row >= rows || col < 0 || col >= cols){
+            throw new IllegalArgumentException("Некорретные индексы "
+                    + row + ", " + col);
+        }
         data[row][col] = value;
     }
 
@@ -65,7 +80,10 @@ public class Matrix {
 
     public Matrix add(Matrix other){
         if (rows != other.rows || cols != other.cols){
-            return null;
+            throw new IllegalArgumentException("" +
+                    "Нельзя сложить матрицы "
+                    + rows + "x" + cols
+                    + " и " + other.rows + "х" +other.cols);
         }
         Matrix result = new Matrix(rows, cols);
         for (int i = 0; i < rows; i++){
